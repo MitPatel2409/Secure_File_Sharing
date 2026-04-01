@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid min-vh-100 d-flex justify-content-center align-items-center" style="background-color: #f9f9f9;">
+    <div class="col-md-6">
+        <div class="card shadow-lg" style="border-radius: 15px;">
+            <div class="card-header text-white text-center" style="background-color: #008080; border-top-left-radius: 15px; border-top-right-radius: 15px;">
+                <h2>Upload Files</h2>
+            </div>
+            <div class="card-body" style="background-color: #ffffff; border-radius: 15px;">
+                <form id="upload-form" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label for="{{ form.files.id_for_label }}" class="form-label" style="font-weight: bold;">
+                            Select Files to Upload
+                        </label>
+                        <input type="file" name="files" id="id_files" multiple 
+                               accept=".txt,.pdf,.docx,.jpg,.png,.zip" 
+                               class="form-control">
+                        {% if form.files.errors %}
+                            <div class="text-danger mt-2">
+                                {% for error in form.files.errors %}
+                                    {{ error }}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">Allowed file types: txt, pdf, docx, jpg, png, zip</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100" id="upload-btn" style="border-radius: 25px; transition: all 0.3s ease; background-color: #008080;">
+                        Upload Files
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom styling */
+    .card {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    .btn-primary {
+        background-color: #008080;
+        border: none;
+        border-radius: 25px;
+        padding: 12px;
+        transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+        background-color: #006666;
+        transform: scale(1.05);
+    }
+    .alert-info {
+        background-color: #e0f7f7;
+        border-color: #b3e0e0;
+        color: #005f5f;
+    }
+    .form-control {
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+    .form-control:focus {
+        box-shadow: 0 0 8px rgba(0, 128, 128, 0.6);
+    }
+</style>
+{% endblock %}
